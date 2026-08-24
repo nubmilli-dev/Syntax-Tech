@@ -1,0 +1,78 @@
+# CHANGELOG
+
+## [Unreleased]
+### Added
+- **Final Audit:** Added `symlink.php` deployment script to securely establish Laravel storage symlinks on restricted cPanel hosting environments.
+- **Final Audit:** Implemented `privacy.blade.php` and `terms.blade.php` legal pages.
+- **Final Audit:** Configured `/contact` redirect to point to the `/start` dispatcher and updated 404/500 error pages.
+- Phase 19: Created `PageController` to handle public dynamic content routes.
+- Phase 19: Built public views for `/portfolio`, `/about`, `/insights`, and `/insights/{slug}`.
+- Phase 19: Connected public content views to their Eloquent Models and updated Tailwind CDN configuration with typography support.
+- Phase 18: Created `NewLeadNotification` to notify admin users of new lead submissions.
+- Phase 18: Updated `LeadService` to dispatch notifications sequentially upon generating leads.
+- Phase 18: Documented `MAIL_*` environment variables in `.env.example`.
+- Phase 17: Created `AdminUserSeeder` to provision the default admin account.
+- Phase 17: Created `ContentSeeder` to provision realistic placeholder data for Portfolio Projects, Testimonials, and Insights.
+- Phase 17: Updated `DatabaseSeeder` to call all seeders sequentially.
+- Phase 16: Created `PortfolioProject`, `Testimonial`, and `Insight` Eloquent models and migrations.
+- Phase 16: Implemented full CRUD `Admin\Content` controllers for Portfolio, Testimonials, and Insights.
+- Phase 16: Created Blade views (`index`, `create`, `edit`) for all content modules in the admin dashboard.
+- Phase 16: Created `HomeController` to pass dynamic variables to the public homepage.
+### Changed
+- Phase 16: Updated `home.blade.php` to replace static Portfolio and Testimonial grids with dynamic `@forelse` loops.
+- Phase 16: Updated `routes/web.php` to configure `Route::resource` for content modules.
+- Phase 15: Performed Final Hostile Production Readiness Audit resulting in `FINAL_PRODUCTION_AUDIT.md`.
+- Phase 15: Issued `RELEASE_DECISION.md` with a "GO WITH ACCEPTED RISKS" status.
+- Phase 14: Created `PRODUCTION_CHECKLIST.md` for shared hosting deployment sequence.
+- Phase 14: Created `ROLLBACK_PLAN.md` defining immediate and full rollback sequences.
+- Phase 14: Created `BACKUP_AND_RECOVERY.md` detailing cPanel-based manual backup procedures.
+- Phase 13: Added `SECURITY_AUDIT.md` and updated `SECURITY.md`.
+- Phase 13: Added `FileDownloadController` to serve file attachments via protected route.
+### Changed
+- Phase 13: Updated `PrintingController` to store attachments on the private `local` disk instead of the `public` disk.
+- Phase 13: Added `throttle` rate limiting middleware to `/admin/login` and all public `/start` and `/services/*` POST endpoints.
+- Phase 13: Hardened `.env.example` to enforce `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`, and `SESSION_HTTP_ONLY=true`.
+- Phase 12: Created `sitemap.xml` for core conversion pages.
+- Phase 12: Created `robots.txt` mapping to the sitemap.
+- Phase 12: Generated `SEO_AUDIT.md`, `PERFORMANCE_AUDIT.md`, and `ACCESSIBILITY_AUDIT.md` verifying site compliance.
+### Changed
+- Phase 12: Improved mobile menu accessibility by replacing `div` with `nav`, adding `aria-label`, and binding `aria-expanded` to Alpine.js state.
+- Phase 10: Auth system with `User` model, migrations, and `AuthController`.
+- Phase 10: `DashboardController` featuring stats tracking pipeline conversions.
+- Phase 10: Complete `admin` layout component with responsive sidebar and nav items.
+- Phase 10: Admin module scaffolding and routes for Portfolio, Testimonials, Insights, and Settings.
+- Phase 10: Protected admin routes using `auth` middleware.
+- Phase 09: Laravel Migrations for `general_inquiries`.
+- Phase 09: Eloquent Model `GeneralInquiry` and relationship in `Lead`.
+- Phase 09: LeadService method `createGeneralLead` for handling "I am not sure yet" submissions.
+- Phase 09: `StartProjectController` to act as the unified conversion dispatcher.
+- Phase 09: `/start` page to present the unified "What do you need?" entry questions.
+- Phase 09: `/start/general` generic contact form implementation.
+- Phase 09: Admin interface for reviewing general inquiries (`admin/leads/general/*`).
+- Phase 08: Laravel Migrations for `software_consultations`.
+- Phase 08: Eloquent Model `SoftwareConsultation`.
+- Phase 08: LeadService method `createSoftwareLead` to handle specialized software lead scoping logic.
+- Phase 08: Public Software Solutions service page highlighting custom web applications and process automation.
+- Phase 08: Software Consultation form requesting organization type, current processes, and business problem descriptions.
+- Phase 08: Admin interface for reviewing software leads (`admin/leads/software/*`) and managing sales pipeline stages.
+- Phase 07: Laravel Migrations for `training_courses`, `training_batches`, and `training_registrations`.
+- Phase 07: Eloquent Models for Training domain.
+- Phase 07: LeadService method `createTrainingLead` for atomic transactional registration.
+- Phase 07: Public Training Service overview page (`training/index.blade.php`).
+- Phase 07: Dynamic Registration Flow with Alpine.js handling batch dropdowns based on course and participant type (`training/register.blade.php`).
+- Phase 07: Administrative interface for Viewing training leads, course selections, and updating status via pipeline (`admin/leads/training/*`).
+- Phase 07: TrainingSeeder for generating placeholder courses and upcoming batches.
+- Phase 06: Laravel Migrations for Leads, PrintingRequests, and LeadActivities.
+- Phase 06: Eloquent Models with explicit relationships (`App\Models\*`).
+- Phase 06: `LeadService` and `ReferenceGeneratorService` for structured transaction persistence and unique SYN-PRT reference IDs.
+- Phase 06: Public Printing Service landing page (`printing.blade.php`) and quoting flow (`quote`, `success`).
+- Phase 06: Administrative interface for Viewing printing leads, reading specs/attachments, and updating status via pipeline (`admin/leads/printing/*`).
+- Phase 05: Premium Homepage (`resources/views/pages/home.blade.php`).
+- Phase 05: Added structured placeholder sections for credibility metrics, recent work, and testimonials.
+- Phase 04: Global layout template (`x-layout.app`).
+- Phase 04: Header component with responsive mobile menu (`x-layout.header`).
+- Phase 04: Navigation links component (`x-layout.navigation`).
+- Phase 04: Footer component with company links and brand information (`x-layout.footer`).
+- Phase 04: Custom 404 (Page Not Found) and 500 (Server Error) Blade templates.
+- Phase 03: UI components (`x-ui.button`, `x-ui.card`, `x-ui.input`).
+- Phase 03: Tailwind configuration values mapped in CSS.
